@@ -1,5 +1,6 @@
 using System;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -35,6 +36,8 @@ namespace Chatbot
                 try { string last=conversation?.Messages.LastOrDefault()?.Content;if(!string.IsNullOrEmpty(last)){Clipboard.SetText(last);Status("Son bot yanıtı panoya kopyalandı.",Color.ForestGreen);} }
                 catch(ExternalException){Status("Panoya erişilemedi. Tekrar deneyin.",Color.Firebrick);}
             };
+            btnKaydet.Click += delegate { SaveConversation(); };
+            btnAc.Click += delegate { OpenConversation(); };
             txtMesaj.TextChanged += delegate { lblSayac.Text=txtMesaj.Text.Length+" / 2000 karakter · Ctrl+Enter: gönder"; };
             tmrImza.Tick += delegate
             {
@@ -71,7 +74,7 @@ namespace Chatbot
             string text=txtMesaj.Text.Trim();System.Collections.Generic.IReadOnlyList<ChatMessage> messages;
             try
             {
-                if(conversation==null)conversation=new Conversation(cmbModel.SelectedItem as string,txtSistem.Text);
+                if(conversation==null || conversation.Messages.Count==0)conversation=new Conversation(cmbModel.SelectedItem as string,txtSistem.Text);
                 messages=conversation.Prepare(text);
             }
             catch(ArgumentException error){Status(error.Message,Color.Firebrick);return;}
@@ -112,12 +115,41 @@ namespace Chatbot
             btnYenile.Enabled=!busy&&!hasHistory;btnYeni.Enabled=!busy;
             btnGonder.Enabled=!busy&&cmbModel.SelectedItem!=null;btnIptal.Enabled=busy;
             btnKopyala.Enabled=!busy&&hasHistory;txtMesaj.ReadOnly=busy;
-            btnKaydet.Enabled=false;btnAc.Enabled=false;
+            btnKaydet.Enabled=!busy&&hasHistory;btnAc.Enabled=!busy;
             progress.Visible=busy;lblBaglam.Text="Bağlam: "+(conversation?.Messages.Count/2??0)+" / 12 tur";
             foreach(Button button in new[]{btnYenile,btnYeni,btnGonder,btnIptal,btnKopyala,btnKaydet,btnAc})
             {button.BackColor=button.Enabled?Color.MidnightBlue:Color.Gainsboro;button.ForeColor=button.Enabled?Color.White:Color.DimGray;}
         }
         private void Status(string text,Color color){lblDurum.Text=text;lblDurum.ForeColor=color;}
+        private void SaveConversation()
+        {
+            if(conversation==null)return;
+            using(var dialog=new SaveFileDialog{Title="Sohbeti kaydet",Filter="Sohbet JSON (*.json)|*.json",DefaultExt="json",AddExtension=true,FileName="sohbet.json"})
+            {
+                if(dialog.ShowDialog(this)!=DialogResult.OK)return;
+                try{ConversationStore.Save(dialog.FileName,conversation);Status("Sohbet JSON dosyasına kaydedildi.",Color.ForestGreen);}
+                catch(Exception error)when(FileError(error)){Status("Sohbet kaydedilemedi. Başka bir konum seçin.",Color.Firebrick);}
+            }
+        }
+        private void OpenConversation()
+        {
+            using(var dialog=new OpenFileDialog{Title="Sohbet aç",Filter="Sohbet JSON (*.json)|*.json"})
+            {
+                if(dialog.ShowDialog(this)!=DialogResult.OK)return;
+                try
+                {
+                    Conversation candidate=ConversationStore.Load(dialog.FileName);
+                    if(conversation?.Messages.Count>0 && MessageBox.Show(this,"Mevcut sohbet yerine dosyadaki sohbet açılsın mı? Kaydetmediğin mesajlar kaybolur.","Sohbet aç",MessageBoxButtons.YesNo,MessageBoxIcon.Question)!=DialogResult.Yes)return;
+                    if(!cmbModel.Items.Contains(candidate.Model))cmbModel.Items.Add(candidate.Model);
+                    cmbModel.SelectedItem=candidate.Model;txtSistem.Text=candidate.SystemPrompt;
+                    conversation=candidate;txtMesaj.Clear();RenderConversation();UpdateControls();
+                    Status("Sohbet açıldı · Sonraki mesajda bu bağlam kullanılacak.",Color.ForestGreen);
+                }
+                catch(Exception error)when(FileError(error)){Status("Sohbet açılamadı: "+error.Message,Color.Firebrick);}
+            }
+        }
+        private static bool FileError(Exception error)
+        {return error is IOException || error is InvalidDataException || error is UnauthorizedAccessException || error is ArgumentException || error is NotSupportedException;}
         private static int Channel(double angle){return (int)Math.Round(95+55*Math.Sin(angle));}
         protected override bool ProcessCmdKey(ref Message msg,Keys keyData)
         {
