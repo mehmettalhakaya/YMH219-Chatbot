@@ -65,6 +65,23 @@ namespace Chatbot.Checks
             await CheckAsync("Zaman aşımı",async()=>{using(var s=Waiting(40))await ThrowsAsync<ChatServiceException>(()=>s.SendAsync("model",New().Prepare("x"),CancellationToken.None),"zaman aşımı");});
             await CheckAsync("Kullanıcı iptali",async()=>{using(var s=Waiting(5000))using(var c=new CancellationTokenSource(40))await ThrowsAsync<OperationCanceledException>(()=>s.SendAsync("model",New().Prepare("x"),c.Token));});
             await CheckAsync("Dispose sonrası çağrı reddediliyor",async()=>{var s=Waiting(100);s.Dispose();await ThrowsAsync<ObjectDisposedException>(()=>s.SendAsync("model",New().Prepare("x"),CancellationToken.None));});
+            string testDir=Path.Combine(Path.GetTempPath(),"Chatbot-check-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(testDir);
+            Check("JSON kaydı bağlamı kayıpsız geri açıyor",()=>
+            {
+                var c=New();c.Complete("İstanbul",new ChatReply("Türkçe yanıt"));string path=Path.Combine(testDir,"chat.json");ConversationStore.Save(path,c);
+                var loaded=ConversationStore.Load(path);Assert(loaded.Model==c.Model && loaded.SystemPrompt==c.SystemPrompt && loaded.Messages.Count==2 && loaded.Messages[1].Content=="Türkçe yanıt");
+            });
+            Check("Mevcut sohbet dosyası atomik yenileniyor",()=>
+            {
+                var c=New();string path=Path.Combine(testDir,"replace.json");ConversationStore.Save(path,c);c.Complete("a",new ChatReply("b"));ConversationStore.Save(path,c);Assert(ConversationStore.Load(path).Messages.Count==2);
+            });
+            Check("Bozuk sohbet dosyası reddediliyor",()=>{string path=Path.Combine(testDir,"bad.json");File.WriteAllText(path,"{");Throws<InvalidDataException>(()=>ConversationStore.Load(path));});
+            Check("Tek kalan kullanıcı mesajı reddediliyor",()=>
+            {
+                string path=Path.Combine(testDir,"odd.json");File.WriteAllText(path,"{\"version\":1,\"model\":\"model\",\"systemPrompt\":\"test\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}]}");Throws<InvalidDataException>(()=>ConversationStore.Load(path));
+            });
+            Check("Desteklenmeyen dosya sürümü reddediliyor",()=>{string path=Path.Combine(testDir,"version.json");File.WriteAllText(path,"{\"version\":2}");Throws<InvalidDataException>(()=>ConversationStore.Load(path));});
+            Check("512 KiB dosya sınırı",()=>{string path=Path.Combine(testDir,"huge.json");File.WriteAllText(path,new string('x',524289));Throws<InvalidDataException>(()=>ConversationStore.Load(path));});
             if(args.Contains("--live"))
             {
                 using(var s=new ChatServisi())

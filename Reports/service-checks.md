@@ -1,6 +1,6 @@
 # Davranış kontrolleri
 
-28 kontrol geçti.
+34 kontrol geçti.
 
 - PASS: Boş mesaj reddediliyor
 - PASS: 2000 karakter girdi sınırı
@@ -30,5 +30,11 @@
 - PASS: Zaman aşımı
 - PASS: Kullanıcı iptali
 - PASS: Dispose sonrası çağrı reddediliyor
+- PASS: JSON kaydı bağlamı kayıpsız geri açıyor
+- PASS: Mevcut sohbet dosyası atomik yenileniyor
+- PASS: Bozuk sohbet dosyası reddediliyor
+- PASS: Tek kalan kullanıcı mesajı reddediliyor
+- PASS: Desteklenmeyen dosya sürümü reddediliyor
+- PASS: 512 KiB dosya sınırı
 
 HTTP hata durumları kontrollü taşıyıcıyla üretilir. Canlı yerel LLM bağlam denemesi `--live` ile ayrıca çalışır.
