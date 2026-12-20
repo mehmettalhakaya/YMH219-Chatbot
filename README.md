@@ -1,5 +1,7 @@
 # MTK Chatbot
 
+[![Windows build and checks](https://github.com/mehmettalhakaya/YMH219-Chatbot/actions/workflows/build.yml/badge.svg)](https://github.com/mehmettalhakaya/YMH219-Chatbot/actions/workflows/build.yml)
+
 Yerel Ollama modeline bağlanan, önceki kullanıcı/bot mesajlarını modele göndererek konuşma bağlamını koruyan C# Windows Forms uygulaması. Mesajlaşma, sistem talimatı, model seçimi ve JSON sohbet kaydı içerir.
 
 **Mehmet Talha Kaya · 250542009**
@@ -119,6 +121,8 @@ msbuild Checks\Checks.csproj /restore /p:Configuration=Release /p:RestoreLockedM
 Ollama ve yerel model hazırken komuta `--live` eklenirse iki gerçek sohbet isteği gönderilir. İlk mesajda verilen örnek kodun ikinci yanıtta hatırlanması kontrol edilir. Bu denemede ikinci yanıt **MaviLale42** oldu.
 
 [Kontrol raporu](Reports/service-checks.md) · [Test açıklaması](Checks/README.md)
+
+Her push ve pull request'te GitHub Actions üzerinde ayrı bir Windows 2022 ortamında kilitli NuGet geri yüklemesi, Release derlemesi ve 34 kontrollü test çalışır. [İlk başarılı çalışma](https://github.com/mehmettalhakaya/YMH219-Chatbot/actions/runs/50657757029), yerel kurulumdan bağımsız derlemeyi doğrular. Bu otomatik kontrol, başka bilgisayarda etkileşimli form denemesinin yerine geçmez.
 
 ## Ekran görüntüleri
 
