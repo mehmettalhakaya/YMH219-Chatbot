@@ -22,6 +22,7 @@
     <Compile Include="Form1.cs"><SubType>Form</SubType></Compile>
     <Compile Include="Form1.Designer.cs"><DependentUpon>Form1.cs</DependentUpon></Compile>
     <Compile Include="Form1.Export.cs"><DependentUpon>Form1.cs</DependentUpon></Compile>
+    <Compile Include="Form1.Demo.cs"><DependentUpon>Form1.cs</DependentUpon></Compile>
     <EmbeddedResource Include="Form1.resx"><DependentUpon>Form1.cs</DependentUpon></EmbeddedResource>
     <None Include="Resources\Chatbot.ico" /><None Include="Resources\Chatbot.png" />
     <Compile Include="Core\*.cs" /><None Include="App.config" />
