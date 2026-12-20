@@ -1,0 +1,31 @@
+name: Windows build and checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build .NET Framework application and checks
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
+          $build = & $vswhere -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
+          if (-not $build) { throw 'MSBuild bulunamadı.' }
+          & $build Checks/Checks.csproj /restore /p:Configuration=Release /p:RestoreLockedMode=true /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run offline behavior checks
+        shell: pwsh
+        run: |
+          & ./Checks/bin/Release/Chatbot.Checks.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
