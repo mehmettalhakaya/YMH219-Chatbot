@@ -59,6 +59,7 @@ namespace Chatbot.Core
                 model,
                 messages = messages.Select(m => new { role = m.Role, content = m.Content }).ToArray(),
                 stream = false,
+                think = false,
                 options = new { temperature = 0.4, num_ctx = 8192, num_predict = 512 }
             });
             string json = await RequestAsync(HttpMethod.Post, "api/chat", payload, token).ConfigureAwait(false);
