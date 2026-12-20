@@ -22,6 +22,8 @@ namespace Chatbot
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            var resources=new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            Icon=(Icon)resources.GetObject("$this.Icon");
             SuspendLayout();
             Font = new Font("Segoe UI",10F);
             AutoScaleDimensions = new SizeF(96F,96F); AutoScaleMode = AutoScaleMode.Dpi;
