@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "model": "qwen3.5:4b",
+  "imageMethod": "Application-owned WinForms control rendering; RichTextBox uses its native RTF print path.",
+  "checks": [
+    "Beklerken G\u00F6nder kapal\u0131, \u0130ptal a\u00E7\u0131k",
+    "\u0130lk ger\u00E7ek model yan\u0131t\u0131 sohbet alan\u0131na yaz\u0131ld\u0131",
+    "Ba\u015Far\u0131l\u0131 g\u00F6nderimden sonra giri\u015F temizlendi",
+    "\u0130kinci yan\u0131tta \u00F6nceki mesaj\u0131n ba\u011Flam\u0131 korundu",
+    "Yan\u0131t, ba\u011Flam sayac\u0131 ve kay\u0131t kontrol\u00FC g\u00FCncellendi",
+    "JSON kayd\u0131 a\u00E7\u0131l\u0131nca sohbet metni kay\u0131ps\u0131z geri geldi",
+    "\u0130ptal d\u00FC\u011Fmesi ge\u00E7mi\u015Fi de\u011Fi\u015Ftirmedi ve giri\u015F metnini korudu",
+    "\u0130ptalden sonra kontroller normale d\u00F6nd\u00FC"
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Deneme kodum MaviLale42. Bunu hat\u0131rla ve yaln\u0131z Tamam yaz."
+    },
+    {
+      "role": "assistant",
+      "content": "Tamam"
+    },
+    {
+      "role": "user",
+      "content": "Deneme kodum neydi? Yaln\u0131z kodu yaz."
+    },
+    {
+      "role": "assistant",
+      "content": "Deneme kodunuz: \u0060MaviLale42\u0060"
+    }
+  ],
+  "frames": [
+    {
+      "File": "000.png",
+      "Duration": 1000
+    },
+    {
+      "File": "001.png",
+      "Duration": 750
+    },
+    {
+      "File": "002.png",
+      "Duration": 1700
+    },
+    {
+      "File": "003.png",
+      "Duration": 1000
+    },
+    {
+      "File": "004.png",
+      "Duration": 750
+    },
+    {
+      "File": "005.png",
+      "Duration": 1900
+    },
+    {
+      "File": "006.png",
+      "Duration": 1300
+    },
+    {
+      "File": "007.png",
+      "Duration": 1300
+    }
+  ]
+}
