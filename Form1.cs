@@ -38,6 +38,7 @@ namespace Chatbot
             };
             btnKaydet.Click += delegate { SaveConversation(); };
             btnAc.Click += delegate { OpenConversation(); };
+            btnGorsel.Click += delegate { SaveFormImage(); };
             txtMesaj.TextChanged += delegate { lblSayac.Text=txtMesaj.Text.Length+" / 2000 karakter · Ctrl+Enter: gönder"; };
             tmrImza.Tick += delegate
             {
@@ -116,8 +117,9 @@ namespace Chatbot
             btnGonder.Enabled=!busy&&cmbModel.SelectedItem!=null;btnIptal.Enabled=busy;
             btnKopyala.Enabled=!busy&&hasHistory;txtMesaj.ReadOnly=busy;
             btnKaydet.Enabled=!busy&&hasHistory;btnAc.Enabled=!busy;
+            btnGorsel.Enabled=!busy;
             progress.Visible=busy;lblBaglam.Text="Bağlam: "+(conversation?.Messages.Count/2??0)+" / 12 tur";
-            foreach(Button button in new[]{btnYenile,btnYeni,btnGonder,btnIptal,btnKopyala,btnKaydet,btnAc})
+            foreach(Button button in new[]{btnYenile,btnYeni,btnGonder,btnIptal,btnKopyala,btnKaydet,btnAc,btnGorsel})
             {button.BackColor=button.Enabled?Color.MidnightBlue:Color.Gainsboro;button.ForeColor=button.Enabled?Color.White:Color.DimGray;}
         }
         private void Status(string text,Color color){lblDurum.Text=text;lblDurum.ForeColor=color;}

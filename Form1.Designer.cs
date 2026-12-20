@@ -10,7 +10,7 @@ namespace Chatbot
         private ComboBox cmbModel;
         private TextBox txtSistem, txtMesaj;
         private RichTextBox rtbSohbet;
-        private Button btnYenile, btnYeni, btnGonder, btnIptal, btnKaydet, btnAc, btnKopyala;
+        private Button btnYenile, btnYeni, btnGonder, btnIptal, btnKaydet, btnAc, btnKopyala, btnGorsel;
         private Label lblDurum, lblSayac, lblBaglam, lblGitHub, lblImza;
         private ProgressBar progress;
         private Timer tmrImza;
@@ -54,8 +54,8 @@ namespace Chatbot
             btnKaydet=ButtonAt("btnKaydet","Sohbeti &Kaydet",18,602,210,32,8);
             btnAc=ButtonAt("btnAc","Sohbet &Aç",245,602,210,32,9);
             btnKopyala=ButtonAt("btnKopyala","Son Yanıtı K&opyala",472,602,230,32,10);
-            var local=LabelAt("Ollama · Yerel",720,606,182,23);local.ForeColor=Color.SlateGray;local.TextAlign=ContentAlignment.MiddleRight;
-            pnlSohbet.Controls.AddRange(new Control[]{cmbModel,btnYenile,btnYeni,txtSistem,rtbSohbet,lblDurum,progress,txtMesaj,btnGonder,btnIptal,lblSayac,lblBaglam,btnKaydet,btnAc,btnKopyala,local});
+            btnGorsel=ButtonAt("btnGorsel","PNG &Çıktısı",720,602,182,32,11);
+            pnlSohbet.Controls.AddRange(new Control[]{cmbModel,btnYenile,btnYeni,txtSistem,rtbSohbet,lblDurum,progress,txtMesaj,btnGonder,btnIptal,lblSayac,lblBaglam,btnKaydet,btnAc,btnKopyala,btnGorsel});
             lblGitHub=LabelAt("GitHub: mehmettalhakaya",20,745,920,30);lblGitHub.Name="lblGitHub";
             lblImza=LabelAt("mtkaya.me",20,785,920,30);lblImza.Name="lblImza";
             foreach(var label in new[]{lblGitHub,lblImza}){label.Font=new Font("Segoe UI",15.75F,FontStyle.Bold);label.TextAlign=ContentAlignment.MiddleCenter;label.ForeColor=Color.MidnightBlue;}
