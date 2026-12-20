@@ -71,7 +71,7 @@ namespace Chatbot.Core
                     if (root.TryGetProperty("error", out _)) throw new ChatServiceException("Ollama isteği tamamlayamadı. Modeli ve sunucu durumunu kontrol edin.");
                     if (!root.TryGetProperty("done", out JsonElement done) || done.ValueKind != JsonValueKind.True ||
                         !root.TryGetProperty("message", out JsonElement message) || message.ValueKind != JsonValueKind.Object ||
-                        !message.TryGetProperty("role", out JsonElement role) || role.GetString() != "assistant" ||
+                        !message.TryGetProperty("role", out JsonElement role) || role.ValueKind != JsonValueKind.String || role.GetString() != "assistant" ||
                         !message.TryGetProperty("content", out JsonElement content) || content.ValueKind != JsonValueKind.String ||
                         string.IsNullOrWhiteSpace(content.GetString()) || content.GetString().Length > 12000)
                         throw new ChatServiceException("Ollama geçerli ve tamamlanmış bir bot yanıtı döndürmedi.");
