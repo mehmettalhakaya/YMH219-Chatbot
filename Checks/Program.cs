@@ -87,7 +87,7 @@ namespace Chatbot.Checks
                 using(var s=new ChatServisi())
                 {
                     var models=await s.ListModelsAsync(CancellationToken.None);Assert(models.Count>0);
-                    string model=models.FirstOrDefault(x=>x=="qwen2.5:1.5b")??models[0];
+                    string model=models.FirstOrDefault(x=>x=="qwen3.5:4b")??models.FirstOrDefault(x=>x=="qwen2.5:1.5b")??models[0];
                     var c=new Conversation(model,"Türkçe ve kısa yanıt ver. Kullanıcının söylediklerini hatırla.");
                     string first="Deneme kodum MaviLale42. Bunu hatırla ve yalnız Tamam yaz.";
                     var a=await s.SendAsync(model,c.Prepare(first),CancellationToken.None);c.Complete(first,a);

@@ -61,7 +61,7 @@ namespace Chatbot
                 if(closeRequested)return;
                 string previous=cmbModel.SelectedItem as string;
                 cmbModel.Items.Clear();foreach(string model in models)cmbModel.Items.Add(model);
-                if(models.Count>0)cmbModel.SelectedItem=models.Contains(previous)?previous:models.FirstOrDefault(m=>m=="qwen2.5:1.5b")??models[0];
+                if(models.Count>0)cmbModel.SelectedItem=models.Contains(previous)?previous:models.FirstOrDefault(m=>m=="qwen3.5:4b")??models.FirstOrDefault(m=>m=="qwen2.5:1.5b")??models[0];
                 Status(models.Count>0?"Ollama hazır · Model seçip mesaj yazabilirsin.":"Yerel model yok. Önce Ollama ile bir sohbet modeli indirip listeyi yenile.",models.Count>0?Color.ForestGreen:Color.Firebrick);
             }
             catch(ChatServiceException error){Status(error.Message,Color.Firebrick);}
