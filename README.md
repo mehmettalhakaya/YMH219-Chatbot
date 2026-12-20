@@ -8,6 +8,12 @@ Yerel Ollama modeline bağlanan, önceki kullanıcı/bot mesajlarını modele g�
 
 [GitHub](https://github.com/mehmettalhakaya) · [mtkaya.me](https://mtkaya.me)
 
+![Bağlamı koruyan sohbet ve iptal akışı](docs/images/kullanim.gif)
+
+## Windows paketini indir
+
+[v1.0.0 Windows x64 ZIP paketini indir](https://github.com/mehmettalhakaya/YMH219-Chatbot/releases/download/v1.0.0/Chatbot-v1.0.0-Windows-x64.zip). ZIP'in tamamını bir klasöre çıkarıp DLL dosyalarını yanında tutarak `Chatbot.exe` dosyasını çalıştır. Ollama ve bir yerel sohbet modeli ayrıca kurulmalıdır; adımlar aşağıdadır.
+
 ## Kullanılan teknolojiler / NuGet paketleri
 
 | Bileşen | Kullanım |
@@ -67,6 +73,7 @@ Ollama kurulu olduğu halde kapalıysa [scripts/Start-Ollama.ps1](scripts/Start-
 - Başarısız/iptal edilmiş mesaj geçmişe eklenmez ve giriş alanında kalır. Kullanıcı yeniden deneyebilir.
 - **Sohbeti Kaydet**, model, sistem talimatı ve geçmişi JSON olarak kaydeder. **Sohbet Aç**, dosyayı doğrulayıp bağlamıyla geri getirir. Geçersiz dosya mevcut sohbetin yerini almaz.
 - **Son Yanıtı Kopyala**, botun son yanıtını panoya alır.
+- **PNG Çıktısı**, formun mevcut görünümünü ve görünür sohbet metnini imleçsiz bir PNG dosyasına aktarır.
 - Servise erişim, eksik model, HTTP/JSON hatası, zaman aşımı ve dosya sorunlarında anlaşılır mesaj gösterilir.
 - Özel chatbot ikonu, GitHub ve sürekli renk değiştiren `mtkaya.me` imzaları bulunur.
 
@@ -106,6 +113,8 @@ API çağrısı örneği:
 | `ChatServisi` | HttpClient ömrü, GET/POST, JSON ve servis hataları |
 | `ConversationStore` | JSON dosyasını doğrulama, atomik kayıt ve geri yükleme |
 | `Form1` / `Form1.Designer.cs` | Olaylar, kullanıcı geri bildirimi ve tasarım |
+| `Form1.Export.cs` | Form kontrollerini ve RichTextBox'ın RTF çıktısını PNG'ye aktarma |
+| `Form1.Demo.cs` | Gerçek servisle programlı form denemesi ve tanıtım kareleri |
 
 Akış: **girdi → Conversation.Prepare → await POST → JSON doğrulama → Conversation.Complete → form**.
 
@@ -122,15 +131,33 @@ Ollama ve yerel model hazırken komuta `--live` eklenirse iki gerçek sohbet ist
 
 [Kontrol raporu](Reports/service-checks.md) · [Test açıklaması](Checks/README.md)
 
+Uygulama içi demo ayrıca **8 form kontrolünü** doğrular: gerçek yanıtın gösterilmesi, bağlam, girişin temizlenmesi, bekleyen istek kontrolleri, JSON kaydetme/açma ve iptalden sonra giriş/geçmişin korunması. [Demo raporu](Reports/form-demo.json) · [Arayüz denemeleri](Reports/ui-checks.md)
+
+Ollama hazırken `Chatbot.exe --demo <boş-çıktı-klasörü>` ile aynı form denemesi tekrar çalıştırılabilir. `demo-result.json` raporu ve PNG kareleri üretilir. Bu mod normal açılışta devreye girmez.
+
 Her push ve pull request'te GitHub Actions üzerinde ayrı bir Windows 2022 ortamında kilitli NuGet geri yüklemesi, Release derlemesi ve 34 kontrollü test çalışır. [İlk başarılı çalışma](https://github.com/mehmettalhakaya/YMH219-Chatbot/actions/runs/50657757029), yerel kurulumdan bağımsız derlemeyi doğrular. Bu otomatik kontrol, başka bilgisayarda etkileşimli form denemesinin yerine geçmez.
 
 ## Ekran görüntüleri
+
+### İlk yanıt
+
+![İlk gerçek model yanıtı](docs/images/ilk-yanit.png)
+
+### Önceki mesajın bağlamını koruyan ikinci yanıt
+
+![Bağlamı koruyan sohbet](docs/images/baglamli-sohbet.png)
+
+### İptalden sonra mesajın girişte kalması
+
+![İstek iptali](docs/images/istek-iptali.png)
+
+Yukarıdaki üç PNG ve GIF, gerçek Ollama yanıtlarıyla çalışan formun **PNG Çıktısı** yoluyla üretilmiştir. Program kendi kontrollerini çizer; RichTextBox metni kendi RTF yazdırma yoluyla aktarılır. Masaüstü fotoğrafı değildir; fare imleci içermez. Demo programlı olarak çalıştırılmıştır. Yanıtlar uygulamaya hazır cevap olarak yazılmamıştır.
 
 ### Ollama kapalıyken hata yönetimi
 
 ![Ollama bağlantı hatası](docs/images/servis-hatasi.png)
 
-Çalışan formdan alınmıştır; fare imleci içermez. Başarılı sohbetin canlı form görselleri ve GIF'in hazırlanması sürüyor. Model ve servis davranışları yukarıdaki kontrollerle doğrulandı.
+Bu bağlantı hatası görüntüsü önceki masaüstü denemesinde çalışan formdan alınmıştır. Servis kapalıyken anlaşılır mesajı gösterir; fare imleci içermez.
 
 ## Bilinen sınırlamalar / geliştirme notları
 
