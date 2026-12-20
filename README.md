@@ -122,7 +122,11 @@ Ollama ve yerel model hazırken komuta `--live` eklenirse iki gerçek sohbet ist
 
 ## Ekran görüntüleri
 
-Canlı form görsellerinin hazırlanması sürüyor. Model ve servis davranışları yukarıdaki kontrollerle doğrulandı.
+### Ollama kapalıyken hata yönetimi
+
+![Ollama bağlantı hatası](docs/images/servis-hatasi.png)
+
+Çalışan formdan alınmıştır; fare imleci içermez. Başarılı sohbetin canlı form görselleri ve GIF'in hazırlanması sürüyor. Model ve servis davranışları yukarıdaki kontrollerle doğrulandı.
 
 ## Bilinen sınırlamalar / geliştirme notları
 
